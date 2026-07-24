@@ -69,8 +69,7 @@ export TABDANCE_THEME=ayu_dark
 # atuin for history and ctrl-r
 . "$HOME/.atuin/bin/env"
 [[ -f ~/.bash-preexec.sh ]] && source ~/.bash-preexec.sh
-#eval "$(atuin init bash --disable-up-arrow)"
-eval "$(atuin init bash)"
+eval "$(atuin init bash --disable-up-arrow)"
 
 # fzf (for ctrl-t)
 FZF_CTRL_R_COMMAND= FZF_ALT_C_COMMAND= eval "$(fzf --bash)"
