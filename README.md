@@ -32,6 +32,7 @@ chezmoi init --apply Kidlike
    - sudo dnf install xorg-x11-drv-nvidia-cuda nvtop
    - curl -fsSL https://ollama.com/install.sh | sh
 - proton-pass: `curl -fsSL https://proton.me/download/pass-cli/install.sh | bash`
+- mise: `curl https://mise.run | sh`
 
 ## TODOs
 - use chezmoi to run installation scripts: https://www.chezmoi.io/user-guide/use-scripts-to-perform-actions/
