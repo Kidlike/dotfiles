@@ -25,6 +25,7 @@ alias gh-pr="gh pr view --web 2>/dev/null || gh pr create --web"
 alias git-remove-last-commit='git reset --hard HEAD~1'
 alias tokenz='tokenanzeiger web --no-telemetry'
 alias pw-record-app="pw-record --target \"\$(pw-cli ls Node | grep application.name | cut -d\= -f2 | tr -d ' \"' | fzf)\""
+alias claude-discord='claude --channels plugin:discord@claude-plugins-official'
 
 # colors
 alias ls='ls -hF --color=auto --group-directories-first'
