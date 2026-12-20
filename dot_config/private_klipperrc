@@ -1,4 +1,4 @@
 [General]
-IgnoreImages=false
 MaxClipItems=200
+SaveImages=true
 Version=6.7.0

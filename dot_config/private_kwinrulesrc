@@ -26,8 +26,7 @@ wmclasscomplete=true
 wmclassmatch=1
 
 [General]
-count=4
-rules=0e693de1-1bd4-434b-9f38-c6e46e8369fb,cdfbdbd3-37d1-43cc-91b8-2a3714228066,b5967815-1eaf-42e3-adcf-3bfa9e638100,0e1c8f7e-049b-4691-bb4a-ad02b696ae8a
+Order=0e693de1-1bd4-434b-9f38-c6e46e8369fb,cdfbdbd3-37d1-43cc-91b8-2a3714228066,b5967815-1eaf-42e3-adcf-3bfa9e638100,0e1c8f7e-049b-4691-bb4a-ad02b696ae8a
 
 [b5967815-1eaf-42e3-adcf-3bfa9e638100]
 Description=Window settings for Slack
