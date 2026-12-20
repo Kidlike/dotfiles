@@ -30,6 +30,13 @@ function pdfman() {
 }
 #complete -F _comp_cmd_man pdfman
 
+function ygrep() {
+  local pat=${1//./\\.} lit=${1##*.}; shift
+  rg -l "${lit//\*/.*}" -g '*.yml' -g '*.yaml' "${@:-.}" | while read -r f; do
+    yq -o=props -N . "$f" 2>/dev/null | rg "^${pat//\*/.*}(\.|$| =)" | sed "s|^|$f:|"
+  done
+}
+
 function grepkill() {
     if [ $# -eq 1 ]; then
       killargs="-9"
