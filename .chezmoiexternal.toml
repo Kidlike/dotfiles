@@ -14,7 +14,7 @@ refreshPeriod="1h"
     url = "https://raw.githubusercontent.com/rcaloras/bash-preexec/master/bash-preexec.sh"
     refreshPeriod = "168h"
 
-{{ $binVersion := "0.29.1" -}}
+{{ $binVersion := "0.30.0" -}}
 [".local/bin/bin"]
     type = "file"
     url = "https://github.com/marcosnils/bin/releases/download/v{{ $binVersion }}/bin_{{ $binVersion }}_{{ .chezmoi.os }}_{{ .chezmoi.arch }}"
@@ -27,11 +27,11 @@ refreshPeriod="1h"
     path = "vivid-v{{ $vividVersion }}-x86_64-unknown-{{ .chezmoi.os }}-gnu/vivid"
 
 # replace with tabdance
-{{ $carapaceVersion := "1.7.3" -}}
-[".local/bin/carapace"]
-    type = "archive-file"
-    url = "https://github.com/carapace-sh/carapace-bin/releases/download/v{{ $carapaceVersion }}/carapace-bin_{{ $carapaceVersion }}_{{ .chezmoi.os }}_{{ .chezmoi.arch }}.tar.gz"
-    path = "carapace"
+#{{ $carapaceVersion := "1.7.3" -}}
+#[".local/bin/carapace"]
+#    type = "archive-file"
+#    url = "https://github.com/carapace-sh/carapace-bin/releases/download/v{{ $carapaceVersion }}/carapace-bin_{{ $carapaceVersion }}_{{ .chezmoi.os }}_{{ .chezmoi.arch }}.tar.gz"
+#    path = "carapace"
 
 # replace with tabdance
 #[".fzf-bash-completion.sh"]
@@ -40,6 +40,8 @@ refreshPeriod="1h"
 #    refreshPeriod = "168h"
 
 # needs to be manually installed until public release
+# or bin install https://github.com/tab-dance/tabdance
+# after https://github.com/tab-dance/tabdance/issues/18
 #{{ $tabdanceVersion := "0.0.65" -}}
 #[".local/bin/tabdance"]
 #    type = "archive-file"
