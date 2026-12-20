@@ -14,7 +14,7 @@ previous=""
 next="next"
 while [[ "$previous" != "$next" ]]; do
     previous="$next"
-    if [[ $(find . -type f -name "${filename}" | wc -l) -eq 0 ]]; then
+    if [[ $(find . -path "${filename}" | wc -l) -eq 0 ]]; then
         next=$(git bisect bad | tee /dev/stderr)
     else
         next=$(git bisect good | tee /dev/stderr)
