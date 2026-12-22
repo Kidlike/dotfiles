@@ -10,6 +10,19 @@ set -eo pipefail
 
 step() { printf '\n\e[1;34m==> %s\e[0m\n' "$*"; }
 
+# Make sure the nvidia kmod exists for a potentially just installed kernel, before reboot.
+ensure_nvidia_kmod() {
+	rpm -q akmod-nvidia &>/dev/null || return 0
+	local kver
+	kver=$(rpm -q kernel-core --qf '%{VERSION}-%{RELEASE}.%{ARCH}\n' | sort -V | tail -1)
+	modinfo -k "$kver" nvidia &>/dev/null && return 0
+	step "Waiting for nvidia kmod of new kernel..."
+	until sudo akmods --kernels "$kver" && modinfo -k "$kver" nvidia &>/dev/null; do
+		echo "nvidia kmod for $kver not available yet; retrying in 30s (Ctrl-C to abort)"
+		sleep 5
+	done
+}
+
 case ${1-} in
 --fw)
 	step firmware
@@ -27,7 +40,8 @@ esac
 step dnf
 sudo dnf upgrade --refresh
 if ! dnf needs-restarting; then
-	read -rp "Press Enter to reboot, then run ${0##*/} again."
+	ensure_nvidia_kmod
+	step "Press Enter to reboot, then run ${0##*/} again."; read -r
 	sudo systemctl reboot
 	exit
 fi
@@ -61,7 +75,6 @@ step sdkman
 	source ~/.sdkman/bin/sdkman-init.sh
 	sdk selfupdate
 	sdk update
-	sdk upgrade
 )
 
 step bun
