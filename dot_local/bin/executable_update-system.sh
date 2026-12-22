@@ -56,9 +56,11 @@ sudo npm update -g
 
 step ollama
 # Using manual installer because dnf package is ~20 versions behind.
-ollama_latest=$(curl -fsSL https://api.github.com/repos/ollama/ollama/releases/latest | grep -oP '"tag_name":\s*"v\K[^"]+')
-if [[ $(ollama --version 2>&1) != *"$ollama_latest"* ]]; then
+ollama_latest=$(curl -fsSL https://api.github.com/repos/ollama/ollama/releases/latest | jq -r '.tag_name | ltrimstr("v")')
+if [[ $(ollama --version 2>&1) != *"$ollama_latest" ]]; then
 	curl -fsSL https://ollama.com/install.sh | sh
+else
+  echo "ollama is already up to date"
 fi
 
 step mise
